@@ -5,7 +5,7 @@
 ![License MIT](https://img.shields.io/badge/license-MIT-blue)
 [![Steam Workshop](https://img.shields.io/badge/Steam-Subscribe-1B2838?logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=3864452864)
 
-![A field of mixed crops under the words RANDOM SEEDS. Each cell grows a different crop.](About/Preview.png)
+![A mixed crop field under RANDOM SEEDS, with a circular portrait on the right.](media/Animalfox-Random-Seeds-Nexus-Mods-Header.png)
 
 Animalfox Random Seeds is a RimWorld 1.7 mod. The first release is 0.1.0. A new growing zone starts on sow anything, so the colony start does not ask you to pick a crop. Vanilla RimWorld starts that zone on potato.
 
