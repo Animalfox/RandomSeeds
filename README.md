@@ -3,21 +3,32 @@
 ![RimWorld 1.7](https://img.shields.io/badge/RimWorld-1.7-blue)
 ![version 0.1.0](https://img.shields.io/badge/version-0.1.0-blue)
 ![License MIT](https://img.shields.io/badge/license-MIT-blue)
+[![Steam Workshop](https://img.shields.io/badge/Steam-Subscribe-1B2838?logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=3864452864)
 
 ![A field of mixed crops under the words RANDOM SEEDS. Each cell grows a different crop.](About/Preview.png)
 
 Animalfox Random Seeds is a RimWorld 1.7 mod. The first release is 0.1.0. A new growing zone starts on sow anything, so the colony start does not ask you to pick a crop. Vanilla RimWorld starts that zone on potato.
 
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3864452864) | [GitHub](https://github.com/Animalfox/RandomSeeds)
+
 ## Install
 
 You need RimWorld 1.7. The current 0.1.0 build runs on Windows, Linux, and macOS.
+
+Steam players can subscribe on the Workshop page. Steam downloads the mod and keeps it updated.
+
+1. Open [Animalfox Random Seeds on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3864452864).
+2. Click **Subscribe**.
+3. Start RimWorld and enable **Animalfox Random Seeds**.
+4. Select **Animalfox Random Seeds**. The details show mod version 0.1.0.
+5. Create a growing zone. The new zone starts on **sow anything**.
+
+You can also install the mod from a GitHub ZIP.
 
 1. Download the ZIP from [this GitHub archive](https://github.com/Animalfox/RandomSeeds/archive/refs/heads/main.zip).
 2. Extract the ZIP. GitHub usually names the folder `RandomSeeds-main`.
 3. Put the folder that contains `About/About.xml` into the RimWorld `Mods` directory.
 4. Start RimWorld and enable **Animalfox Random Seeds**.
-5. Select **Animalfox Random Seeds**. The details show mod version 0.1.0.
-6. Create a growing zone. The new zone starts on **sow anything**.
 
 On GitHub you can also open **Code** and choose **Download ZIP**.
 
@@ -66,6 +77,10 @@ This mod supports RimWorld 1.7.
 
 The 0.1.0 build runs on Windows, Linux, and macOS. Apple silicon loads `libRandomSeedsHook.dylib`. Windows and Linux use the same `RandomSeeds.dll`.
 
+### Where do I subscribe on Steam?
+
+Open [Animalfox Random Seeds on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3864452864) and click **Subscribe**.
+
 ### What is the GitHub folder name?
 
 A GitHub archive folder is usually named `RandomSeeds-main`. Put the folder that contains `About/About.xml` into `Mods`.
@@ -81,10 +96,10 @@ make test
 
 ## Documentation
 
-- [Install](docs/install.md) covers the Mods paths and the load check.
-- [Design](docs/design.md) covers why the mod exists and how sowing picks a plant.
+- [Install](docs/install.md) covers Steam Workshop subscribe, Mods paths, and the load check.
+- [Design](docs/design.md) covers why a new growing zone starts on sow anything, and how sowing picks a plant.
 - [Development](docs/development.md) covers `make build` and `make test`.
-- [Steam Workshop](docs/workshop.md) covers the upload folder and RimWorld upload steps.
+- [Steam Workshop](docs/workshop.md) covers the public Workshop page, the upload folder, and RimWorld upload steps.
 - [Legal](docs/legal.md) covers the Ludeon disclaimer and RimWorld community-mod rules.
 
 ## License

@@ -12,7 +12,8 @@ RimWorld loads a mod only when `About/About.xml` is present. Service folder name
 RandomSeeds/
 ├ About/
 │ ├ About.xml
-│ └ Preview.png
+│ ├ Preview.png
+│ └ PublishedFileId.txt
 ├ Assemblies/
 ├ Defs/
 ├ Languages/
@@ -25,7 +26,7 @@ RandomSeeds/
 └ README.md
 ```
 
-This is the source repository tree. Put a downloaded GitHub archive into `Mods` as-is when it contains `About/About.xml`. `docs/` and the root `README.md` are for developers. The game does not read them.
+This is the source repository tree. Steam players subscribe on the [Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=3864452864). Put a downloaded GitHub archive into `Mods` as-is when it contains `About/About.xml`. `docs/` and the root `README.md` are for developers. The game does not read them.
 
 `About/Preview.png` is the in-game mod image and the Steam Workshop preview. The current file is 640x360. Steam rejects a Workshop preview of 1 MB or more. Workshop upload steps live in [workshop.md](workshop.md).
 

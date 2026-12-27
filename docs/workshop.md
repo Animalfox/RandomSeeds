@@ -1,6 +1,8 @@
 # Steam Workshop
 
-This page lists the RimWorld 1.7 upload requirements for Animalfox Random Seeds. Use it when you publish the mod. The current public install path is the GitHub archive in [install.md](install.md).
+The public Workshop page is [Animalfox Random Seeds](https://steamcommunity.com/sharedfiles/filedetails/?id=3864452864). Players subscribe there. The Workshop file id is `3864452864`. RimWorld stores that id in `About/PublishedFileId.txt`.
+
+This page also lists the RimWorld 1.7 upload requirements. Use it when you publish or update the mod. Folder install notes live in [install.md](install.md).
 
 ## Prepare the upload folder
 
@@ -12,7 +14,8 @@ The upload folder needs these files:
 RandomSeeds/
 ├ About/
 │ ├ About.xml
-│ └ Preview.png
+│ ├ Preview.png
+│ └ PublishedFileId.txt
 ├ Assemblies/
 │ ├ RandomSeeds.dll
 │ └ libRandomSeedsHook.dylib
@@ -42,7 +45,7 @@ You need RimWorld on the Steam account that uploads. Family Sharing cannot uploa
 6. Confirm the Steam Workshop terms.
 7. Confirm that you created the content.
 
-After the first upload, RimWorld writes `About/PublishedFileId.txt`. Keep that file. Later updates need it.
+After the first upload, RimWorld writes `About/PublishedFileId.txt`. The current file contains `3864452864`. Keep that file. Later updates need it.
 
 Steam can keep a new Workshop item hidden until you accept the Workshop legal agreement. Set visibility on the Workshop page when the item is ready for players.
 
