@@ -1,6 +1,6 @@
 # Install
 
-Animalfox Random Seeds is on Steam Workshop. Steam players subscribe there. The GitHub repository is also a mod folder. The game reads `About/About.xml` and the files in `Assemblies/`. The current 0.1.0 build runs on Windows, Linux, and macOS. The development build is described in [development.md](development.md).
+Animalfox Random Seeds is on Steam Workshop. Steam players subscribe there. The GitHub release ZIP is the player folder for a manual install. The GitHub repository is also a mod folder. The game reads `About/About.xml` and the files in `Assemblies/`. The current 0.1.0 build runs on Windows, Linux, and macOS. The development build is described in [development.md](development.md).
 
 ## Subscribe on Steam Workshop
 
@@ -11,6 +11,15 @@ Animalfox Random Seeds is on Steam Workshop. Steam players subscribe there. The 
 
 Steam downloads the Workshop copy into the Steam Workshop folder for RimWorld. Later Workshop updates arrive through Steam.
 
+## Put the release ZIP in the game
+
+1. Download `AnimalfoxRandomSeeds-0.1.0.zip` from the [0.1.0 release](https://github.com/Animalfox/RandomSeeds/releases/tag/v0.1.0).
+2. Extract the ZIP.
+3. Put the `RandomSeeds` folder into the game `Mods` directory.
+4. Confirm that `Mods/RandomSeeds/About/About.xml` exists.
+5. Start RimWorld.
+6. Enable the mod in the mods list.
+
 ## Put a GitHub copy in the game
 
 1. Download the repository from GitHub.
@@ -18,7 +27,7 @@ Steam downloads the Workshop copy into the Steam Workshop folder for RimWorld. L
 3. Start RimWorld.
 4. Enable the mod in the mods list.
 
-A GitHub archive folder is usually named `RandomSeeds-main`. The game only needs `About/About.xml` inside that folder.
+A GitHub source archive folder is usually named `RandomSeeds-main`. The game only needs `About/About.xml` inside that folder.
 
 Keep one copy enabled. A Workshop copy and a local `Mods` copy of the same `packageId` can both appear in the mods list.
 

@@ -23,7 +23,15 @@ Steam players can subscribe on the Workshop page. Steam downloads the mod and ke
 4. Select **Animalfox Random Seeds**. The details show mod version 0.1.0.
 5. Create a growing zone. The new zone starts on **sow anything**.
 
-You can also install the mod from a GitHub ZIP.
+You can also install the player ZIP from the GitHub release.
+
+1. Download `AnimalfoxRandomSeeds-0.1.0.zip` from the [0.1.0 release](https://github.com/Animalfox/RandomSeeds/releases/tag/v0.1.0).
+2. Extract the ZIP.
+3. Put the `RandomSeeds` folder into the RimWorld `Mods` directory.
+4. Confirm that `Mods/RandomSeeds/About/About.xml` exists.
+5. Start RimWorld and enable **Animalfox Random Seeds**.
+
+You can also install the mod from a GitHub source archive.
 
 1. Download the ZIP from [this GitHub archive](https://github.com/Animalfox/RandomSeeds/archive/refs/heads/main.zip).
 2. Extract the ZIP. GitHub usually names the folder `RandomSeeds-main`.
@@ -83,7 +91,9 @@ Open [Animalfox Random Seeds on Steam Workshop](https://steamcommunity.com/share
 
 ### What is the GitHub folder name?
 
-A GitHub archive folder is usually named `RandomSeeds-main`. Put the folder that contains `About/About.xml` into `Mods`.
+The 0.1.0 release ZIP contains a `RandomSeeds` folder. Put that folder into `Mods`.
+
+A GitHub source archive folder is usually named `RandomSeeds-main`. Put the folder that contains `About/About.xml` into `Mods`.
 
 ## Build from source
 
@@ -96,7 +106,7 @@ make test
 
 ## Documentation
 
-- [Install](docs/install.md) covers Steam Workshop subscribe, Mods paths, and the load check.
+- [Install](docs/install.md) covers Steam Workshop subscribe, the player ZIP, Mods paths, and the load check.
 - [Design](docs/design.md) covers why a new growing zone starts on sow anything, and how sowing picks a plant.
 - [Development](docs/development.md) covers `make build` and `make test`.
 - [Steam Workshop](docs/workshop.md) covers the public Workshop page, the upload folder, and RimWorld upload steps.
