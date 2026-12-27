@@ -1,6 +1,6 @@
 # Install
 
-The Animalfox Random Seeds repository is the mod folder. GitHub serves it from the archive download button. The game reads `About/About.xml` and the DLL in `Assemblies/`. The development build is described in [development.md](development.md).
+The Animalfox Random Seeds repository is the mod folder. GitHub serves it from the archive download button. The game reads `About/About.xml` and the files in `Assemblies/`. The current 0.1.0 build runs on macOS with Apple silicon. The development build is described in [development.md](development.md).
 
 ## Put the mod in the game
 
@@ -18,10 +18,10 @@ The official game note puts mods in `Mods/` relative to the install directory. L
 | System | Path |
 | --- | --- |
 | Windows | `...\Steam\steamapps\common\RimWorld\Mods` |
-| macOS, 1.7 install on the development machine | `~/Library/Application Support/Steam/steamapps/common/RimWorld/RimWorld.app/Mods` |
+| macOS, RimWorld 1.7 | `~/Library/Application Support/Steam/steamapps/common/RimWorld/RimWorld.app/Mods` |
 | Linux | `~/.steam/steam/steamapps/common/RimWorld/Mods` |
 
-The development machine runs RimWorld `1.7.5041`. There `Data`, `Version.txt`, and `Mods` live inside `RimWorld.app`. There is no sibling `RimWorld/Mods` folder.
+On this macOS RimWorld `1.7.5041` install, `Data`, `Version.txt`, and `Mods` live inside `RimWorld.app`. There is no sibling `RimWorld/Mods` folder.
 
 Config and saves on macOS live here:
 

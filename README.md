@@ -10,7 +10,7 @@ Animalfox Random Seeds is a RimWorld 1.7 mod. The first release is 0.1.0. A new 
 
 ## Install
 
-You need RimWorld 1.7. The mod does not need Harmony.
+You need RimWorld 1.7. The current 0.1.0 build runs on macOS with Apple silicon. The mod does not need Harmony.
 
 1. Download the ZIP from [this GitHub archive](https://github.com/Animalfox/RandomSeeds/archive/refs/heads/main.zip).
 2. Extract the ZIP. GitHub usually names the folder `RandomSeeds-main`.
@@ -70,6 +70,10 @@ No. Enable **Animalfox Random Seeds** by itself.
 
 This mod supports RimWorld 1.7.
 
+### Which systems does 0.1.0 run on?
+
+The current build loads `libRandomSeedsHook.dylib` and requires ARM64. Use macOS with Apple silicon.
+
 ### What is the GitHub folder name?
 
 A GitHub archive folder is usually named `RandomSeeds-main`. Put the folder that contains `About/About.xml` into `Mods`.
@@ -88,7 +92,8 @@ make test
 - [Install](docs/install.md) covers Mods paths and the load check.
 - [Design](docs/design.md) covers why the mod exists, sowing behavior, and the vanilla boundary.
 - [Development](docs/development.md) covers `make build` and `make test`.
-- [Legal](docs/legal.md) covers RimWorld community-mod rules.
+- [Steam Workshop](docs/workshop.md) covers the upload folder and RimWorld upload steps.
+- [Legal](docs/legal.md) covers the Ludeon disclaimer and RimWorld community-mod rules.
 
 ## License
 
@@ -98,6 +103,8 @@ The full terms are in [LICENSE](LICENSE).
 
 ## Legal
 
-Animalfox Random Seeds is a community mod. RimWorld belongs to Ludeon Studios.
+Animalfox Random Seeds is a community mod for RimWorld.
+
+Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.
 
 RimWorld legality rules live in [docs/legal.md](docs/legal.md).
