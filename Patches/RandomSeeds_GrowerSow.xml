@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/WorkGiverDef[defName="GrowerSow"]/giverClass</xpath>
+    <value>
+      <giverClass>AnimalfoxRandomSeeds.WorkGiver_RandomSeedsSow</giverClass>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/JobDef[defName="Sow"]/driverClass</xpath>
+    <value>
+      <driverClass>AnimalfoxRandomSeeds.JobDriver_RandomSeedsSow</driverClass>
+    </value>
+  </Operation>
+</Patch>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <ThingDef>
+    <defName>Animalfox_RandomSeeds</defName>
+    <label>sow anything</label>
+    <description>Sow any plant this cell can currently use. Each cell picks on its own.</description>
+    <category>Plant</category>
+    <thingClass>Plant</thingClass>
+    <selectable>false</selectable>
+    <uiIconPath>UI/Commands/SetPlantToGrow</uiIconPath>
+    <plant>
+      <fertilityMin>0</fertilityMin>
+      <sowMinSkill>0</sowMinSkill>
+      <minGrowthTemperature>-100</minGrowthTemperature>
+      <maxGrowthTemperature>200</maxGrowthTemperature>
+      <diesToLight>false</diesToLight>
+      <interferesWithRoof>false</interferesWithRoof>
+      <blockAdjacentSow>false</blockAdjacentSow>
+      <sowWork>170</sowWork>
+      <growDays>1</growDays>
+      <purpose>Food</purpose>
+      <sowTags>
+        <li>Ground</li>
+        <li>Hydroponic</li>
+        <li>Decorative</li>
+      </sowTags>
+    </plant>
+  </ThingDef>
+</Defs>

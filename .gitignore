@@ -1,0 +1,4 @@
+# C# build leftovers. The game loads Assemblies/RandomSeeds.dll.
+Source/**/bin/
+Source/**/obj/
+Assemblies/*.pdb

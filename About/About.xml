@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Animalfox Random Seeds</name>
+  <author>Animalfox</author>
+  <packageId>Animalfox.RandomSeeds</packageId>
+  <modVersion>0.1.0</modVersion>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>A new growing zone starts on sow anything, so the colony start does not ask you to pick a crop. Vanilla starts that zone on potato. Each cell gets a plant from the seeds that cell can currently sow. Pick one crop only when you want it.</description>
+</ModMetaData>
