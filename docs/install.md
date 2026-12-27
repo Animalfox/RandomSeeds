@@ -1,6 +1,6 @@
 # Install
 
-Animalfox Random Seeds is on Steam Workshop. Steam players subscribe there. The GitHub release ZIP is the player folder for a manual install. The GitHub repository is also a mod folder. The game reads `About/About.xml` and the files in `Assemblies/`. The current 0.1.0 build runs on Windows, Linux, and macOS. The development build is described in [development.md](development.md).
+Animalfox Random Seeds is on Steam Workshop and Nexus Mods. Steam players subscribe on Workshop. Nexus players download the player ZIP from the Files tab. The GitHub release ZIP is the same player folder for a manual install. The GitHub repository is also a mod folder. The game reads `About/About.xml` and the files in `Assemblies/`. The current 0.1.0 build runs on Windows, Linux, and macOS. The development build is described in [development.md](development.md).
 
 ## Subscribe on Steam Workshop
 
@@ -10,6 +10,17 @@ Animalfox Random Seeds is on Steam Workshop. Steam players subscribe there. The 
 4. Enable the mod in the mods list.
 
 Steam downloads the Workshop copy into the Steam Workshop folder for RimWorld. Later Workshop updates arrive through Steam.
+
+## Download from Nexus Mods
+
+1. Open [Animalfox Random Seeds on Nexus Mods](https://www.nexusmods.com/rimworld/mods/905).
+2. Open **Files**.
+3. Download the 0.1.0 archive.
+4. Extract the ZIP.
+5. Put the `RandomSeeds` folder into the game `Mods` directory.
+6. Confirm that `Mods/RandomSeeds/About/About.xml` exists.
+7. Start RimWorld.
+8. Enable the mod in the mods list.
 
 ## Put the release ZIP in the game
 
@@ -29,7 +40,7 @@ Steam downloads the Workshop copy into the Steam Workshop folder for RimWorld. L
 
 A GitHub source archive folder is usually named `RandomSeeds-main`. The game only needs `About/About.xml` inside that folder.
 
-Keep one copy enabled. A Workshop copy and a local `Mods` copy of the same `packageId` can both appear in the mods list.
+Keep one copy enabled. A Workshop copy, a Nexus copy, and a local `Mods` copy of the same `packageId` can all appear in the mods list.
 
 ## Find the Mods directory
 

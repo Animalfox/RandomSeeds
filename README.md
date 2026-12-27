@@ -4,12 +4,13 @@
 ![version 0.1.0](https://img.shields.io/badge/version-0.1.0-blue)
 ![License MIT](https://img.shields.io/badge/license-MIT-blue)
 [![Steam Workshop](https://img.shields.io/badge/Steam-Subscribe-1B2838?logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=3864452864)
+[![Nexus Mods](https://img.shields.io/badge/Nexus%20Mods-Download-da8e35)](https://www.nexusmods.com/rimworld/mods/905)
 
 ![A mixed crop field under RANDOM SEEDS, with a circular portrait on the right.](media/Animalfox-Random-Seeds-Nexus-Mods-Header.png)
 
 Animalfox Random Seeds is a RimWorld 1.7 mod. The first release is 0.1.0. A new growing zone starts on sow anything, so the colony start does not ask you to pick a crop. Vanilla RimWorld starts that zone on potato.
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3864452864) | [GitHub](https://github.com/Animalfox/RandomSeeds)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3864452864) | [Nexus Mods](https://www.nexusmods.com/rimworld/mods/905) | [GitHub](https://github.com/Animalfox/RandomSeeds)
 
 ## Install
 
@@ -22,6 +23,15 @@ Steam players can subscribe on the Workshop page. Steam downloads the mod and ke
 3. Start RimWorld and enable **Animalfox Random Seeds**.
 4. Select **Animalfox Random Seeds**. The details show mod version 0.1.0.
 5. Create a growing zone. The new zone starts on **sow anything**.
+
+Nexus players can download the same player ZIP from the Files tab.
+
+1. Open [Animalfox Random Seeds on Nexus Mods](https://www.nexusmods.com/rimworld/mods/905).
+2. Open **Files** and download the 0.1.0 archive.
+3. Extract the ZIP.
+4. Put the `RandomSeeds` folder into the RimWorld `Mods` directory.
+5. Confirm that `Mods/RandomSeeds/About/About.xml` exists.
+6. Start RimWorld and enable **Animalfox Random Seeds**.
 
 You can also install the player ZIP from the GitHub release.
 
@@ -89,6 +99,10 @@ The 0.1.0 build runs on Windows, Linux, and macOS. Apple silicon loads `libRando
 
 Open [Animalfox Random Seeds on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3864452864) and click **Subscribe**.
 
+### Where do I download on Nexus Mods?
+
+Open [Animalfox Random Seeds on Nexus Mods](https://www.nexusmods.com/rimworld/mods/905), then open **Files**.
+
 ### What is the GitHub folder name?
 
 The 0.1.0 release ZIP contains a `RandomSeeds` folder. Put that folder into `Mods`.
@@ -106,7 +120,7 @@ make test
 
 ## Documentation
 
-- [Install](docs/install.md) covers Steam Workshop subscribe, the player ZIP, Mods paths, and the load check.
+- [Install](docs/install.md) covers Steam Workshop subscribe, the Nexus Mods download, the player ZIP, Mods paths, and the load check.
 - [Design](docs/design.md) covers why a new growing zone starts on sow anything, and how sowing picks a plant.
 - [Development](docs/development.md) covers `make build` and `make test`.
 - [Steam Workshop](docs/workshop.md) covers the public Workshop page, the upload folder, and RimWorld upload steps.
