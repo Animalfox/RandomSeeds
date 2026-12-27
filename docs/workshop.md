@@ -4,7 +4,7 @@ This page lists the RimWorld 1.7 upload requirements for Animalfox Random Seeds.
 
 ## Prepare the upload folder
 
-RimWorld uploads a local mod from the `Mods` directory. Upload a player folder. Leave `Source/`, `.git`, `docs/`, and the root `README.md` out of that folder.
+RimWorld uploads a local mod from the `Mods` directory. Upload a player folder. `make pack` writes that folder at `dist/RandomSeeds`. Leave `Source/`, `.git`, `docs/`, and the root `README.md` out of that folder.
 
 The upload folder needs these files:
 
@@ -28,9 +28,7 @@ RandomSeeds/
 
 Keep `LICENSE` in the upload folder. The MIT License requires the copyright notice and the license text in copies of the Software.
 
-Put the Ludeon disclaimer from [legal.md](legal.md) on the Workshop page.
-
-The current 0.1.0 build loads `libRandomSeedsHook.dylib` and requires ARM64. Check that limit before a public Workshop release.
+`About.xml` `description` already names Windows, Linux, and macOS, and it contains the Ludeon disclaimer from [legal.md](legal.md).
 
 ## Upload from RimWorld
 

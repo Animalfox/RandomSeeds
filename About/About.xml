@@ -4,8 +4,9 @@
   <author>Animalfox</author>
   <packageId>Animalfox.RandomSeeds</packageId>
   <modVersion>0.1.0</modVersion>
+  <url>https://github.com/Animalfox/RandomSeeds</url>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
-  <description>A new growing zone starts on sow anything, so the colony start does not ask you to pick a crop. Vanilla starts that zone on potato. Each cell gets a plant from the seeds that cell can currently sow. Pick one crop only when you want it.</description>
+  <description>A new growing zone starts on sow anything, so the colony start does not ask you to pick a crop. Vanilla RimWorld starts that zone on potato. Each cell gets a plant from the seeds that cell can currently sow. Pick one crop only when you want it. This 0.1.0 build runs on RimWorld 1.7 for Windows, Linux, and macOS. Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.</description>
 </ModMetaData>

@@ -10,7 +10,7 @@ Animalfox Random Seeds is a RimWorld 1.7 mod. The first release is 0.1.0. A new 
 
 ## Install
 
-You need RimWorld 1.7. The current 0.1.0 build runs on macOS with Apple silicon.
+You need RimWorld 1.7. The current 0.1.0 build runs on Windows, Linux, and macOS.
 
 1. Download the ZIP from [this GitHub archive](https://github.com/Animalfox/RandomSeeds/archive/refs/heads/main.zip).
 2. Extract the ZIP. GitHub usually names the folder `RandomSeeds-main`.
@@ -23,6 +23,8 @@ On GitHub you can also open **Code** and choose **Download ZIP**.
 
 | System | Mods directory |
 | --- | --- |
+| Windows | `C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods` |
+| Linux | `~/.steam/steam/steamapps/common/RimWorld/Mods` |
 | macOS | `~/Library/Application Support/Steam/steamapps/common/RimWorld/RimWorld.app/Mods` |
 
 Path notes live in [docs/install.md](docs/install.md).
@@ -62,7 +64,7 @@ This mod supports RimWorld 1.7.
 
 ### Which systems does 0.1.0 run on?
 
-The current build loads `libRandomSeedsHook.dylib` and requires ARM64. Use macOS with Apple silicon.
+The 0.1.0 build runs on Windows, Linux, and macOS. Apple silicon loads `libRandomSeedsHook.dylib`. Windows and Linux use the same `RandomSeeds.dll`.
 
 ### What is the GitHub folder name?
 
@@ -79,7 +81,7 @@ make test
 
 ## Documentation
 
-- [Install](docs/install.md) covers the macOS Mods path and the load check.
+- [Install](docs/install.md) covers the Mods paths and the load check.
 - [Design](docs/design.md) covers why the mod exists and how sowing picks a plant.
 - [Development](docs/development.md) covers `make build` and `make test`.
 - [Steam Workshop](docs/workshop.md) covers the upload folder and RimWorld upload steps.

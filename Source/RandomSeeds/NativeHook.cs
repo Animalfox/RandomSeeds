@@ -6,47 +6,27 @@ namespace AnimalfoxRandomSeeds;
 
 internal static class NativeHook
 {
-    private const int StolenBytes = 16;
-    private const int TrampolineBytes = 32;
-    private static bool nativeLoaded;
+    private const int Arm64StolenBytes = 16;
+    private const int Arm64TrampolineBytes = 32;
 
     public static void Install()
     {
-        LoadNative();
+        NativeMemory.Init();
         SelfTest();
     }
 
     public static IntPtr Detour(MethodInfo original, MethodInfo replacement)
     {
-        if (RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
-        {
-            throw new InvalidOperationException("Animalfox Random Seeds hooks require ARM64.");
-        }
-
         RuntimeHelpers.PrepareMethod(original.MethodHandle);
         RuntimeHelpers.PrepareMethod(replacement.MethodHandle);
         IntPtr source = CodePointer(original);
         IntPtr dest = CodePointer(replacement);
-        EnsureStealable(original, source);
-
-        byte[] stolen = new byte[StolenBytes];
-        Marshal.Copy(source, stolen, 0, StolenBytes);
-
-        IntPtr trampoline = RandomSeedsAllocExec(TrampolineBytes);
-        if (trampoline == IntPtr.Zero)
+        return RuntimeInformation.ProcessArchitecture switch
         {
-            throw new InvalidOperationException($"Animalfox Random Seeds could not allocate a trampoline for {original.Name}.");
-        }
-
-        byte[] trampolineBytes = new byte[TrampolineBytes];
-        stolen.CopyTo(trampolineBytes, 0);
-        WriteAbsJump(trampolineBytes, 16, source + StolenBytes);
-        RandomSeedsPatch(trampoline, trampolineBytes, TrampolineBytes);
-
-        byte[] stub = new byte[StolenBytes];
-        WriteAbsJump(stub, 0, dest);
-        RandomSeedsPatch(source, stub, StolenBytes);
-        return trampoline;
+            Architecture.Arm64 => DetourArm64(original, source, dest),
+            Architecture.X64 => DetourX64(source, dest),
+            _ => throw new InvalidOperationException($"Animalfox Random Seeds hooks do not support {RuntimeInformation.ProcessArchitecture}."),
+        };
     }
 
     public static T GetTrampoline<T>(IntPtr trampoline) where T : Delegate =>
@@ -56,6 +36,11 @@ internal static class NativeHook
     {
         RuntimeHelpers.PrepareMethod(method.MethodHandle);
         IntPtr source = CodePointer(method);
+        if (RuntimeInformation.ProcessArchitecture == Architecture.X64)
+        {
+            return NativeX64.IsAbsJump(source);
+        }
+
         return unchecked((uint)Marshal.ReadInt32(source)) == 0x58000050;
     }
 
@@ -83,31 +68,36 @@ internal static class NativeHook
         return obj;
     }
 
-    private static void LoadNative()
+    private static IntPtr DetourArm64(MethodInfo original, IntPtr source, IntPtr dest)
     {
-        if (nativeLoaded)
-        {
-            return;
-        }
+        EnsureStealableArm64(original, source);
 
-        string directory = Path.GetDirectoryName(typeof(NativeHook).Assembly.Location)
-            ?? throw new InvalidOperationException("Animalfox Random Seeds assembly path is missing.");
-        string path = Path.Combine(directory, "libRandomSeedsHook.dylib");
-        NativeLibrary.Load(path);
-        NativeLibrary.SetDllImportResolver(typeof(NativeHook).Assembly, ResolveNative);
-        nativeLoaded = true;
+        byte[] stolen = new byte[Arm64StolenBytes];
+        Marshal.Copy(source, stolen, 0, Arm64StolenBytes);
+
+        IntPtr trampoline = NativeMemory.AllocExec(Arm64TrampolineBytes, source);
+        byte[] trampolineBytes = new byte[Arm64TrampolineBytes];
+        stolen.CopyTo(trampolineBytes, 0);
+        WriteArm64AbsJump(trampolineBytes, 16, source + Arm64StolenBytes);
+        NativeMemory.Patch(trampoline, trampolineBytes);
+
+        byte[] stub = new byte[Arm64StolenBytes];
+        WriteArm64AbsJump(stub, 0, dest);
+        NativeMemory.Patch(source, stub);
+        return trampoline;
     }
 
-    private static IntPtr ResolveNative(string libraryName, Assembly assembly, DllImportSearchPath? searchPath)
+    private static IntPtr DetourX64(IntPtr source, IntPtr dest)
     {
-        if (libraryName != "RandomSeedsHook")
-        {
-            return IntPtr.Zero;
-        }
+        int stolen = NativeX64.StealLength(source);
+        IntPtr trampoline = NativeMemory.AllocExec(stolen + 32, source);
+        byte[] trampolineBytes = NativeX64.BuildTrampoline(source, stolen, trampoline);
+        NativeMemory.Patch(trampoline, trampolineBytes);
 
-        string directory = Path.GetDirectoryName(assembly.Location)
-            ?? throw new InvalidOperationException("Animalfox Random Seeds assembly path is missing.");
-        return NativeLibrary.Load(Path.Combine(directory, "libRandomSeedsHook.dylib"));
+        byte[] stub = new byte[NativeX64.AbsJumpBytes];
+        NativeX64.WriteAbsJump(stub, 0, dest);
+        NativeMemory.Patch(source, stub);
+        return trampoline;
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
@@ -136,19 +126,19 @@ internal static class NativeHook
     private static IntPtr CodePointer(MethodInfo method)
     {
         IntPtr handle = method.MethodHandle.Value;
+        IntPtr stub = method.MethodHandle.GetFunctionPointer();
         foreach (int offset in new[] { 24, 16 })
         {
             IntPtr slot = Marshal.ReadIntPtr(handle + offset);
-            if (IsNativeBody(slot))
+            if (slot != stub && IsNativeBody(slot))
             {
                 return slot;
             }
         }
 
-        IntPtr functionPointer = method.MethodHandle.GetFunctionPointer();
-        if (IsNativeBody(functionPointer))
+        if (IsNativeBody(stub) && !IsRuntimeStub(stub))
         {
-            return functionPointer;
+            return stub;
         }
 
         throw new InvalidOperationException($"Animalfox Random Seeds could not find native code for {method.DeclaringType?.Name}.{method.Name}.");
@@ -161,29 +151,39 @@ internal static class NativeHook
             return false;
         }
 
+        return !IsRuntimeStub(slot);
+    }
+
+    private static bool IsRuntimeStub(IntPtr slot)
+    {
+        if (RuntimeInformation.ProcessArchitecture == Architecture.X64)
+        {
+            return NativeX64.IsFunctionStub(slot);
+        }
+
         uint insn = unchecked((uint)Marshal.ReadInt32(slot));
-        return insn != 0x5802000B;
+        return insn == 0x5802000B;
     }
 
     private static bool LooksLikePointer(IntPtr value)
     {
         long address = value.ToInt64();
-        return address > 0x100000000 && address < 0x800000000000;
+        return address > 0x10000 && address < 0x800000000000;
     }
 
-    private static void EnsureStealable(MethodInfo method, IntPtr source)
+    private static void EnsureStealableArm64(MethodInfo method, IntPtr source)
     {
-        for (int offset = 0; offset < StolenBytes; offset += 4)
+        for (int offset = 0; offset < Arm64StolenBytes; offset += 4)
         {
             uint insn = unchecked((uint)Marshal.ReadInt32(source + offset));
-            if (IsPcRelative(insn))
+            if (IsPcRelativeArm64(insn))
             {
                 throw new InvalidOperationException($"Animalfox Random Seeds cannot hook {method.DeclaringType?.Name}.{method.Name}: PC-relative instruction {insn:X8}.");
             }
         }
     }
 
-    private static bool IsPcRelative(uint insn)
+    private static bool IsPcRelativeArm64(uint insn)
     {
         uint op = insn >> 26;
         if (op is 0b000101 or 0b100101)
@@ -199,16 +199,10 @@ internal static class NativeHook
         return ((insn >> 24) & 0b111111) == 0b011000;
     }
 
-    private static void WriteAbsJump(byte[] buffer, int offset, IntPtr target)
+    private static void WriteArm64AbsJump(byte[] buffer, int offset, IntPtr target)
     {
         BitConverter.GetBytes(0x58000050u).CopyTo(buffer, offset);
         BitConverter.GetBytes(0xD61F0200u).CopyTo(buffer, offset + 4);
         BitConverter.GetBytes(target.ToInt64()).CopyTo(buffer, offset + 8);
     }
-
-    [DllImport("RandomSeedsHook", EntryPoint = "random_seeds_patch")]
-    private static extern int RandomSeedsPatch(IntPtr src, byte[] stub, uint len);
-
-    [DllImport("RandomSeedsHook", EntryPoint = "random_seeds_alloc_exec")]
-    private static extern IntPtr RandomSeedsAllocExec(uint len);
 }

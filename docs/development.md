@@ -45,7 +45,7 @@ Build the mod with this command:
 make build
 ```
 
-`make build` runs `dotnet` on `Source/RandomSeeds/RandomSeeds.csproj`. The command writes `RandomSeeds.dll` and `libRandomSeedsHook.dylib` into `Assemblies/`. The native hook requires ARM64. The default game path is the usual Steam install on macOS. Set `RIMWORLD_DIR` for a different path.
+`make build` runs `dotnet` on `Source/RandomSeeds/RandomSeeds.csproj`. The command writes `RandomSeeds.dll` and `libRandomSeedsHook.dylib` into `Assemblies/`. The DLL hooks RimWorld on Windows, Linux, and macOS. Apple silicon also loads `libRandomSeedsHook.dylib`. The default game path is the usual Steam install on macOS. Set `RIMWORLD_DIR` for a different path.
 
 Test the build with this command:
 
@@ -53,6 +53,14 @@ Test the build with this command:
 make test
 ```
 
-`make test` runs `make build` first. Then it checks `About.xml`, the files in `Assemblies/`, and the random-seeds def.
+`make test` runs `make build` first. Then it checks `About.xml`, the files in `Assemblies/`, the random-seeds def, and `LICENSE`. The `About.xml` checks include the GitHub `url`, and that `description` contains `Windows`, `Linux`, `macOS`, and the Ludeon disclaimer.
+
+Pack a player folder with this command:
+
+```sh
+make pack
+```
+
+`make pack` runs `make build` first. Then it writes `dist/RandomSeeds` with `About/`, `Assemblies/`, `Defs/`, `Languages/`, `Patches/`, and `LICENSE`. The command fails if a required file is missing.
 
 RimWorld loads the DLL from `Assemblies/`. Player delivery is described in [install.md](install.md).
