@@ -4,7 +4,7 @@
 ![version 0.1.0](https://img.shields.io/badge/version-0.1.0-blue)
 ![License MIT](https://img.shields.io/badge/license-MIT-blue)
 [![Steam Workshop](https://img.shields.io/badge/Steam-Subscribe-1B2838?logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=3864452864)
-[![Nexus Mods](https://img.shields.io/badge/Nexus%20Mods-Download-da8e35)](https://www.nexusmods.com/rimworld/mods/905)
+[![Nexus Mods](media/Animalfox-Random-Seeds-Nexus-Mods-Badge.svg)](https://www.nexusmods.com/rimworld/mods/905)
 
 ![A mixed crop field under RANDOM SEEDS, with a circular portrait on the right.](media/Animalfox-Random-Seeds-Nexus-Mods-Header.png)
 
