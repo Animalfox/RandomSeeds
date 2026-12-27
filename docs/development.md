@@ -17,8 +17,6 @@ RandomSeeds/
 ├ Defs/
 ├ Languages/
 ├ Patches/
-├ Sounds/
-├ Textures/
 ├ Source/
 ├ Makefile
 ├ docs/
@@ -58,11 +56,3 @@ make test
 `make test` runs `make build` first. Then it checks `About.xml`, the files in `Assemblies/`, and the random-seeds def.
 
 RimWorld loads the DLL from `Assemblies/`. Player delivery is described in [install.md](install.md).
-
-## Check the mod in game
-
-The mod already loads. It has `About/About.xml`, a `Verse.Mod` class, and a RimWorld 1.7 load check. Random sowing is described in [design.md](design.md). Install the mod with [install.md](install.md).
-
-## Keep documentation in one place
-
-Write details in `docs/`. Keep the root `README.md` as the entry page. Update [README.md](README.md) in this folder when a new page appears.

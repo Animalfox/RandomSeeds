@@ -17,9 +17,7 @@ The official game note puts mods in `Mods/` relative to the install directory. L
 
 | System | Path |
 | --- | --- |
-| Windows | `...\Steam\steamapps\common\RimWorld\Mods` |
 | macOS, RimWorld 1.7 | `~/Library/Application Support/Steam/steamapps/common/RimWorld/RimWorld.app/Mods` |
-| Linux | `~/.steam/steam/steamapps/common/RimWorld/Mods` |
 
 On this macOS RimWorld `1.7.5041` install, `Data`, `Version.txt`, and `Mods` live inside `RimWorld.app`. There is no sibling `RimWorld/Mods` folder.
 

@@ -10,7 +10,7 @@ Animalfox Random Seeds is a RimWorld 1.7 mod. The first release is 0.1.0. A new 
 
 ## Install
 
-You need RimWorld 1.7. The current 0.1.0 build runs on macOS with Apple silicon. The mod does not need Harmony.
+You need RimWorld 1.7. The current 0.1.0 build runs on macOS with Apple silicon.
 
 1. Download the ZIP from [this GitHub archive](https://github.com/Animalfox/RandomSeeds/archive/refs/heads/main.zip).
 2. Extract the ZIP. GitHub usually names the folder `RandomSeeds-main`.
@@ -23,9 +23,7 @@ On GitHub you can also open **Code** and choose **Download ZIP**.
 
 | System | Mods directory |
 | --- | --- |
-| Windows | `...\Steam\steamapps\common\RimWorld\Mods` |
 | macOS | `~/Library/Application Support/Steam/steamapps/common/RimWorld/RimWorld.app/Mods` |
-| Linux | `~/.steam/steam/steamapps/common/RimWorld/Mods` |
 
 Path notes live in [docs/install.md](docs/install.md).
 
@@ -46,7 +44,7 @@ Path notes live in [docs/install.md](docs/install.md).
 - A plant that is already sown stays in place when the zone can still sow it.
 - You can still pick one crop when you want that crop.
 
-The mod adds no new plants, zones, or jobs. The design choice lives in [docs/design.md](docs/design.md).
+Each marked cell gets a plant from the seeds that cell can currently sow. The design choice lives in [docs/design.md](docs/design.md).
 
 ## FAQ
 
@@ -54,17 +52,9 @@ The mod adds no new plants, zones, or jobs. The design choice lives in [docs/des
 
 Vanilla RimWorld starts a new growing zone on potato. Animalfox Random Seeds starts that zone on **sow anything**. The colony start then skips the crop pick.
 
-### Does it add plants?
-
-The mod adds no new plants, zones, or jobs. Each cell gets a plant from the seeds that cell can currently sow.
-
 ### Can I still pick one crop?
 
 Yes. Open the sow menu and pick one crop when you want that crop.
-
-### Does it need Harmony?
-
-No. Enable **Animalfox Random Seeds** by itself.
 
 ### Which RimWorld version?
 
@@ -89,8 +79,8 @@ make test
 
 ## Documentation
 
-- [Install](docs/install.md) covers Mods paths and the load check.
-- [Design](docs/design.md) covers why the mod exists, sowing behavior, and the vanilla boundary.
+- [Install](docs/install.md) covers the macOS Mods path and the load check.
+- [Design](docs/design.md) covers why the mod exists and how sowing picks a plant.
 - [Development](docs/development.md) covers `make build` and `make test`.
 - [Steam Workshop](docs/workshop.md) covers the upload folder and RimWorld upload steps.
 - [Legal](docs/legal.md) covers the Ludeon disclaimer and RimWorld community-mod rules.

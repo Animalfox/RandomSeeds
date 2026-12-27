@@ -10,12 +10,6 @@ A new vanilla growing zone also starts on potato. In RimWorld 1.7, `Zone_Growing
 
 The useful default is no crop choice. The player wants a bed of plants. Which plant grows there can wait. If the player later wants one crop, the sow menu still offers it.
 
-## What stays vanilla
-
-The map, factions, needs, jobs, and combat stay vanilla. The player still runs a colony. The mod changes only which plant is chosen at sow time.
-
-The vanilla top-down view stays the only view.
-
 ## How sowing works
 
 The `Animalfox_RandomSeeds` marker sits in the sow menu next to ordinary plants.
@@ -28,4 +22,4 @@ An already sown plant stays if the zone can still sow it. The mod does not cut t
 
 ## Scope boundary
 
-The mod adds no new plants, zones, or jobs. It picks a plant from what RimWorld already allows in that cell.
+A marked cell gets a plant from what RimWorld already allows in that cell.
